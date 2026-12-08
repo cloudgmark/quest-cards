@@ -52,10 +52,6 @@ header p{font-size:18px;margin-top:8px;font-weight:500;text-wrap:balance}
 ul{list-style:none}
 .start{display:flex;align-items:flex-start;gap:12px;margin-top:10px;padding:10px 10px 10px 12px;border:2px solid var(--ink);border-left:6px solid var(--yellow);border-radius:8px;background:var(--paper)}
 .start .t{flex:1;font-size:17px;line-height:1.45;font-weight:500;min-width:0;overflow-wrap:anywhere}
-.copy{flex:none;min-width:84px;min-height:44px;padding:0 12px;border:2.5px solid var(--ink);border-radius:8px;background:var(--yellow);color:var(--ink);font:600 16px Lexend,system-ui,sans-serif;cursor:pointer;box-shadow:0 3px 0 var(--ink);transition:transform .06s,box-shadow .06s}
-.copy:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
-.copy:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.copy.done{background:var(--green);color:#fff}
 footer{text-align:center;font-size:16px;margin-top:28px;font-weight:500;text-wrap:balance}
 @media (min-width:700px){
   main{padding-top:40px}
@@ -66,25 +62,49 @@ footer{text-align:center;font-size:16px;margin-top:28px;font-weight:500;text-wra
   .start .t{font-size:18px}
 }
 @media (prefers-reduced-motion:reduce){.copy{transition:none}}
+
+.start{display:block;padding:0;border-left:6px solid var(--yellow)}
+.start details summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:flex-start;padding:12px 12px 12px 12px;font-size:17px;line-height:1.45;font-weight:600;min-height:44px}
+.start details summary::-webkit-details-marker{display:none}
+.start details summary::after{content:"+";flex:none;margin-left:auto;width:30px;height:30px;display:grid;place-items:center;border:2.5px solid var(--ink);border-radius:8px;background:var(--yellow);font:700 20px/1 Lexend,sans-serif}
+.start details[open] summary::after{content:"\2212";background:var(--green);color:#fff}
+.start details summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ans{margin:0 12px 0 34px;padding:0 0 4px;font-size:17px;line-height:1.5}
+.ans li{margin-top:6px;padding-left:2px}
+.ans code,.how code{font-family:'JetBrains Mono',Consolas,monospace;font-size:15px;background:rgba(23,35,63,.08);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.more{margin:8px 12px 12px;font-size:16px;font-weight:600;color:var(--ink)}
+.steps{list-style:none;counter-reset:s;margin-top:10px}
+.steps li{counter-increment:s;display:flex;gap:12px;margin-top:12px;font-size:17px;line-height:1.5}
+.steps li::before{content:counter(s);flex:none;width:34px;height:34px;display:grid;place-items:center;border:2.5px solid var(--ink);border-radius:50%;background:var(--yellow);font:700 18px/1 Lexend,sans-serif}
+.steps b{font-weight:700}
+@media (min-width:700px){.start details summary{font-size:18px}}
 </style>
 </head>
 <body>
 <main>
 <header>
   <h1 class="display">Your quest cards</h1>
-  <p>Pick a card. Copy a line. Paste it into Arcade Lab.</p>
+  <p>New here? Start with the first card. Then tap any question for a quick answer.</p>
 </header>
+
+<section class="card" id="start">
+  <div class="band stripes" style="background:#FAF5E6"><span class="ib"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 l4.6 10 10.9 1.2 -8.1 7.4 2.3 10.7 -9.7 -5.5 -9.7 5.5 2.3 -10.7 -8.1 -7.4 10.9 -1.2 z" fill="#FFC629" stroke="#17233F" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span class="win"><svg data-pose="sit" data-scale=".55" data-sw="2.6"></svg></span></div>
+  <p class="tag">Start here</p>
+  <h2 class="name display">Your Arcade Lab</h2>
+  <p class="line">Do this card first. Then pick any card you like.</p>
+  <ol class="steps"><li><span><b>Get your folder:</b> Download <b>luke-arcade-lab.zip</b> from your download link. Right-click it, choose Extract All, and extract it to <code class="chip">Documents\GitHub</code>.</span></li><li><span><b>Make Arcade Lab:</b> Open <b>START-HERE.md</b> in the folder. It walks you through making Arcade Lab, a ChatGPT project that already knows our arcade.</span></li><li><span><b>Play:</b> Play Luke Dug XVII and Jr. Luke-Man XVII. Then try the Cheats and settings card.</span></li><li><span><b>Use it:</b> Tap any question on these cards for a quick answer. Want more? Ask Arcade Lab in the ChatGPT app. Talking works too.</span></li></ol>
+</section>
 
 <section class="card" id="doctor">
   <div class="band" style="background:#35B25D"><span class="ib"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M16 6 h8 v10 h10 v8 h-10 v10 h-8 v-10 h-10 v-8 h10 z" fill="#FAF5E6" stroke="#17233F" stroke-width="2.2" stroke-linejoin="round"/><g transform="rotate(-45 20 20)"><rect x="17.5" y="15" width="5" height="22" rx="2" fill="#17233F"/><path d="M12 3 h5 v6 h6 v-6 h5 v9 a3 3 0 0 1 -3 3 h-10 a3 3 0 0 1 -3 -3 z" fill="#17233F"/></g></svg></span><span class="win"><svg data-pose="sit" data-scale=".55" data-sw="2.6"></svg></span></div>
   <p class="tag">Quest</p>
   <h2 class="name display">Game Doctor</h2>
   <p class="line">Fix arcade games that won’t start.</p>
-  <p class="say">Ask Arcade Lab or any AI</p>
+  <p class="say">Tap a question</p>
   <ul>
-    <li class="start"><span class="t">My game won’t start on the arcade. Where do I find the error log?</span><button class="copy" type="button">Copy</button></li>
-    <li class="start"><span class="t">My game shows a black screen on the arcade. What should I check first?</span><button class="copy" type="button">Copy</button></li>
-    <li class="start"><span class="t">How do I check if my ROM is the right version for our arcade?</span><button class="copy" type="button">Copy</button></li>
+    <li class="start"><details><summary>My game won’t start on the arcade. Where do I find the error log?</summary><ol class="ans"><li>Try to start the game once, so the log has the problem in it.</li><li>On the PC, open <code>\\batocera\share\system\logs</code>.</li><li>Open <b>es_launch_stderr.log</b> in Notepad. The last lines show what went wrong.</li><li>Paste the last 20 lines into Arcade Lab and ask what they mean.</li></ol><p class="more">Want more? Ask Arcade Lab.</p></details></li>
+    <li class="start"><details><summary>My game shows a black screen on the arcade. What should I check first?</summary><ol class="ans"><li>Wait 20 seconds. Some games are slow to start.</li><li>Check the log (see the question above) and paste the last 20 lines into Arcade Lab.</li><li>Don't change the emulator yet. Change it only when Arcade Lab names the exact one and the ROM set it needs.</li></ol><p class="more">Want more? Ask Arcade Lab.</p></details></li>
+    <li class="start"><details><summary>How do I check if my ROM is the right version for our arcade?</summary><ol class="ans"><li>Our arcade games run on <b>MAME 2003-Plus</b>. A ROM set made for a different MAME version can have different files inside.</li><li>Ask Arcade Lab to compare the file names inside your zip with what MAME 2003-Plus expects for that game.</li><li>Some games are clones. A split clone set also needs its parent zip in the same folder.</li></ol><p class="more">Want more? Ask Arcade Lab.</p></details></li>
   </ul>
 </section>
 
@@ -93,11 +113,11 @@ footer{text-align:center;font-size:16px;margin-top:28px;font-weight:500;text-wra
   <p class="tag">Quest</p>
   <h2 class="name display">Luke Dug XVII</h2>
   <p class="line">See how your birthday Dig Dug was made, then try your own changes.</p>
-  <p class="say">Ask Arcade Lab or any AI</p>
+  <p class="say">Tap a question</p>
   <ul>
-    <li class="start"><span class="t">How was Luke Dug XVII made from the old Dig Dug?</span><button class="copy" type="button">Copy</button></li>
-    <li class="start"><span class="t">How do I recolor one sprite in a copy of Luke Dug XVII?</span><button class="copy" type="button">Copy</button></li>
-    <li class="start"><span class="t">How do I change the names in Luke Dug XVII’s high-score table?</span><button class="copy" type="button">Copy</button></li>
+    <li class="start"><details><summary>How was Luke Dug XVII made from the old Dig Dug?</summary><ol class="ans"><li>Scripts change small parts of the game's data: the pictures, the words and the bonus items.</li><li>The original game files are never touched. Each change is a small patch file.</li><li>Read <b>luke-dug/README.md</b> and <b>luke-dug/docs/HOW-IT-WORKS.md</b> in your folder. Arcade Lab can walk you through them.</li></ol><p class="more">Want more? Ask Arcade Lab.</p></details></li>
+    <li class="start"><details><summary>How do I recolor one sprite in a copy of Luke Dug XVII?</summary><ol class="ans"><li>Set up Python first (see START-HERE.md).</li><li>Then follow "Your first mod in 5 steps" in <b>luke-dug/README.md</b>. It redraws the round 1 candle.</li><li>Sprites are text grids. Each number is a colour, so changing the numbers changes the colours.</li></ol><p class="more">Want more? Ask Arcade Lab.</p></details></li>
+    <li class="start"><details><summary>How do I change the names in Luke Dug XVII’s high-score table?</summary><ol class="ans"><li>Play, get a high score, and enter your own three letters. That's the safe way.</li><li>The scores are saved in a special file the game writes itself. Don't edit it by hand.</li></ol><p class="more">Want more? Ask Arcade Lab.</p></details></li>
   </ul>
 </section>
 
@@ -106,11 +126,11 @@ footer{text-align:center;font-size:16px;margin-top:28px;font-weight:500;text-wra
   <p class="tag">Quest</p>
   <h2 class="name display">Level Maker</h2>
   <p class="line">Build your own Super Mario World level. Play it on the cabinet.</p>
-  <p class="say">Ask Arcade Lab or any AI</p>
+  <p class="say">Tap a question</p>
   <ul>
-    <li class="start"><span class="t">I want to make a Super Mario World level. What tools do I need?</span><button class="copy" type="button">Copy</button></li>
-    <li class="start"><span class="t">How do I add my finished Mario level to the arcade as a separate game?</span><button class="copy" type="button">Copy</button></li>
-    <li class="start"><span class="t">Give me three ideas for a short but tricky first level.</span><button class="copy" type="button">Copy</button></li>
+    <li class="start"><details><summary>I want to make a Super Mario World level. What tools do I need?</summary><ol class="ans"><li><b>Lunar Magic</b>, a free level editor for Windows. Get it from its official site (Arcade Lab can find it).</li><li>Copy the Super Mario World file from <code>\\batocera\share\roms\snes</code> to your PC. If it's a zip, extract it on the PC.</li><li>Keep one untouched copy. Open a second copy in Lunar Magic.</li></ol><p class="more">Want more? Ask Arcade Lab.</p></details></li>
+    <li class="start"><details><summary>How do I add my finished Mario level to the arcade as a separate game?</summary><ol class="ans"><li>Save your edited game under a new name, like <b>luke-world.sfc</b>.</li><li>Copy it to <code>\\batocera\share\roms\snes</code>. The original stays as it is.</li><li>On the arcade: Start, then Game settings, then Update gamelists. It shows up in the SNES list.</li></ol><p class="more">Want more? Ask Arcade Lab.</p></details></li>
+    <li class="start"><details><summary>Give me three ideas for a short but tricky first level.</summary><ol class="ans"><li><b>Rising lava:</b> a short climb with the floor chasing you.</li><li><b>One-way:</b> no going back. Every jump counts.</li><li><b>Key run:</b> carry a key past enemies to a locked door.</li></ol><p class="more">Want more? Ask Arcade Lab.</p></details></li>
   </ul>
 </section>
 
@@ -119,11 +139,11 @@ footer{text-align:center;font-size:16px;margin-top:28px;font-weight:500;text-wra
   <p class="tag">Quest</p>
   <h2 class="name display">Control Lab</h2>
   <p class="line">Set the buttons your way.</p>
-  <p class="say">Ask Arcade Lab or any AI</p>
+  <p class="say">Tap a question</p>
   <ul>
-    <li class="start"><span class="t">How do I change the buttons for just one game?</span><button class="copy" type="button">Copy</button></li>
-    <li class="start"><span class="t">How do I reset the buttons for one game?</span><button class="copy" type="button">Copy</button></li>
-    <li class="start"><span class="t">What does the hotkey button do on our arcade?</span><button class="copy" type="button">Copy</button></li>
+    <li class="start"><details><summary>How do I change the buttons for just one game?</summary><ol class="ans"><li>Start the game. Hold the hotkey (Player 1 button 4) and press button 5. The RetroArch menu opens.</li><li>Go to Controls, then Port 1 Controls, and change the buttons.</li><li>Then Controls, Manage remap files, <b>Save game remap file</b>. Only this game changes.</li></ol><p class="more">Want more? Ask Arcade Lab.</p></details></li>
+    <li class="start"><details><summary>How do I reset the buttons for one game?</summary><ol class="ans"><li>Start the game. Hotkey (button 4) + button 5 opens the RetroArch menu.</li><li>Go to Controls, Manage remap files, <b>Remove game remap file</b>.</li><li>Restart the game. The normal buttons are back.</li></ol><p class="more">Want more? Ask Arcade Lab.</p></details></li>
+    <li class="start"><details><summary>What does the hotkey button do on our arcade?</summary><ol class="ans"><li>The hotkey is Player 1's button 4. Hold it and press another button.</li><li>Hotkey + Start: quit the game. Hotkey + button 5: RetroArch menu. Hotkey + button 6: restart.</li><li>All the shortcuts are in <b>luke-dug/CHEAT-CARD.md</b>.</li></ol><p class="more">Want more? Ask Arcade Lab.</p></details></li>
   </ul>
 </section>
 
@@ -132,11 +152,11 @@ footer{text-align:center;font-size:16px;margin-top:28px;font-weight:500;text-wra
   <p class="tag">Quest</p>
   <h2 class="name display">Make your own game</h2>
   <p class="line">Make a small game of your own.</p>
-  <p class="say">Ask Arcade Lab or any AI</p>
+  <p class="say">Tap a question</p>
   <ul>
-    <li class="start"><span class="t">What’s the easiest way to make a small 2D game on my Pi 5?</span><button class="copy" type="button">Copy</button></li>
-    <li class="start"><span class="t">How do I get one character moving in a simple digging game?</span><button class="copy" type="button">Copy</button></li>
-    <li class="start"><span class="t">Help me plan a tiny game where Willow digs for bones. What’s the first step?</span><button class="copy" type="button">Copy</button></li>
+    <li class="start"><details><summary>What’s the easiest way to make a small 2D game on my Pi 5?</summary><ol class="ans"><li><b>Python with Pygame.</b> Start on the PC: it's the quickest way to test.</li><li>Set up Python (see START-HERE.md), then run <code>py -m pip install pygame</code>.</li><li>Ask Arcade Lab for a game window with one moving square. That's step one.</li></ol><p class="more">Want more? Ask Arcade Lab.</p></details></li>
+    <li class="start"><details><summary>How do I get one character moving in a simple digging game?</summary><ol class="ans"><li>Make the screen a grid. Each square is dirt or tunnel.</li><li>Each frame: read the arrow keys, move one square, and turn that square into tunnel.</li><li>Ask Arcade Lab for the code in Pygame. Start with just this, nothing else.</li></ol><p class="more">Want more? Ask Arcade Lab.</p></details></li>
+    <li class="start"><details><summary>Help me plan a tiny game where Willow digs for bones. What’s the first step?</summary><ol class="ans"><li>Step one: Willow moves around one screen of dirt.</li><li>Step two: hide three bones. Show a score when she finds one.</li><li>Step three: add a timer. Then it's a game.</li></ol><p class="more">Want more? Ask Arcade Lab.</p></details></li>
   </ul>
 </section>
 
@@ -146,11 +166,11 @@ footer{text-align:center;font-size:16px;margin-top:28px;font-weight:500;text-wra
   <h2 class="name display">Into the arcade</h2>
   <p class="line">Open the arcade’s files from the PC.</p>
   <p class="how"><b>How:</b> in File Explorer, type <code class="chip">\\batocera\share</code> in the address bar. The login is already saved on the PC.</p>
-  <p class="say">Ask Arcade Lab or any AI</p>
+  <p class="say">Tap a question</p>
   <ul>
-    <li class="start"><span class="t">I opened \\batocera\share. Where do game files go?</span><button class="copy" type="button">Copy</button></li>
-    <li class="start"><span class="t">I copied a game over. How do I make it show up in the list?</span><button class="copy" type="button">Copy</button></li>
-    <li class="start"><span class="t">How do I connect to our arcade with SSH from the PC?</span><button class="copy" type="button">Copy</button></li>
+    <li class="start"><details><summary>I opened \\batocera\share. Where do game files go?</summary><ol class="ans"><li>In <code>roms</code>, in the folder for each system: <code>mame</code>, <code>snes</code>, <code>nes</code>, <code>n64</code> and more.</li><li>Saves are in <code>saves</code>. Settings are in <code>system</code>.</li><li>Don't move or rename the folders. Copy files in.</li></ol><p class="more">Want more? Ask Arcade Lab.</p></details></li>
+    <li class="start"><details><summary>I copied a game over. How do I make it show up in the list?</summary><ol class="ans"><li>On the arcade, press Start for the main menu.</li><li>Go to Game settings, then <b>Update gamelists</b>.</li><li>Still missing? Check it's in the right system folder.</li></ol><p class="more">Want more? Ask Arcade Lab.</p></details></li>
+    <li class="start"><details><summary>How do I connect to our arcade with SSH from the PC?</summary><ol class="ans"><li>SSH lets you type commands on the arcade. Most quests don't need it.</li><li>Open PowerShell on the PC and type <code>ssh root@batocera.local</code>.</li><li>The password is on the arcade: Start, then System settings, then Security. Back up before you change anything.</li></ol><p class="more">Want more? Ask Arcade Lab.</p></details></li>
   </ul>
 </section>
 
@@ -160,11 +180,11 @@ footer{text-align:center;font-size:16px;margin-top:28px;font-weight:500;text-wra
   <h2 class="name display">Save point</h2>
   <p class="line">Back up before you change things.</p>
   <ul class="items"><li><i style="background:#35B25D"></i><span><b>Project backup:</b> commit your files with Git before a big change.</span></li><li><i style="background:#2F7DE1"></i><span><b>Test branch:</b> a Git branch for changes you might not keep.</span></li><li><i style="background:#FFC629"></i><span><b>Full backup:</b> an image of the arcade’s SD card. Slow, but it brings everything back.</span></li><li><i style="background:#E23D2E"></i><span><b>Test bench:</b> try changes on your Pi 5 first. The arcade stays safe.</span></li></ul>
-  <p class="say">Ask Arcade Lab or any AI</p>
+  <p class="say">Tap a question</p>
   <ul>
-    <li class="start"><span class="t">I’m about to change a file on the arcade. How do I back it up first?</span><button class="copy" type="button">Copy</button></li>
-    <li class="start"><span class="t">How do I go back to an old Git commit without losing my current files?</span><button class="copy" type="button">Copy</button></li>
-    <li class="start"><span class="t">What’s the safest way to make a backup image of the arcade’s SD card?</span><button class="copy" type="button">Copy</button></li>
+    <li class="start"><details><summary>I’m about to change a file on the arcade. How do I back it up first?</summary><ol class="ans"><li>Copy the file and add <b>.before-</b> and what you're changing to the name, like <b>batocera.conf.before-buttons</b>.</li><li>Keep the copy in the same folder.</li><li>To undo, delete the changed file and rename the copy back.</li></ol><p class="more">Want more? Ask Arcade Lab.</p></details></li>
+    <li class="start"><details><summary>How do I go back to an old Git commit without losing my current files?</summary><ol class="ans"><li>In GitHub Desktop, commit what you have now first.</li><li>Open the <b>History</b> tab and click an old commit to see what changed. Looking changes nothing.</li><li>To get an old file back, right-click it there. Arcade Lab can walk you through it.</li></ol><p class="more">Want more? Ask Arcade Lab.</p></details></li>
+    <li class="start"><details><summary>What’s the safest way to make a backup image of the arcade’s SD card?</summary><ol class="ans"><li>Make sure the PC has free space the size of the card. Shut the arcade down from its menu, then take the card out.</li><li>Put it in a card reader on the PC. If Windows asks to format the disk, press <b>Cancel</b>.</li><li>Open <b>Win32 Disk Imager</b>, pick the card's drive letter (check its size), type a new file name, and press <b>Read</b>. Never press Write for a backup.</li></ol><p class="more">Want more? Ask Arcade Lab.</p></details></li>
   </ul>
 </section>
 
@@ -174,15 +194,27 @@ footer{text-align:center;font-size:16px;margin-top:28px;font-weight:500;text-wra
   <h2 class="name display">Set up your Pi 5</h2>
   <p class="line">Get your new Pi 5 running. Pick a way to start.</p>
   <ul class="items"><li><i style="background:#35B25D"></i><span><b>Copy the cabinet:</b> put its games and settings on your Pi 5.</span></li><li><i style="background:#2F7DE1"></i><span><b>Start fresh:</b> install a clean Batocera.</span></li><li><i style="background:#FFC629"></i><span><b>Try something else:</b> see what else your Pi 5 can run.</span></li></ul>
-  <p class="say">Ask Arcade Lab or any AI</p>
+  <p class="say">Tap a question</p>
   <ul>
-    <li class="start"><span class="t">How do I safely copy our Batocera arcade setup onto my Pi 5?</span><button class="copy" type="button">Copy</button></li>
-    <li class="start"><span class="t">How do I install Batocera from scratch on my new Pi 5?</span><button class="copy" type="button">Copy</button></li>
-    <li class="start"><span class="t">What are three fun things to run on my Pi 5 besides Batocera?</span><button class="copy" type="button">Copy</button></li>
+    <li class="start"><details><summary>How do I safely copy our Batocera arcade setup onto my Pi 5?</summary><ol class="ans"><li>Install a fresh Batocera on your Pi 5 (see the next question). Don't copy the whole SD card.</li><li>On the Pi 5, set its network name to <b>LUKEPI</b> so it doesn't clash with the arcade.</li><li>From the PC, copy only <code>roms</code>, <code>saves</code> and <code>bios</code> from <code>\\batocera\share</code> to <code>\\LUKEPI\share</code>. Never copy <code>system</code>.</li></ol><p class="more">Want more? Ask Arcade Lab.</p></details></li>
+    <li class="start"><details><summary>How do I install Batocera from scratch on my new Pi 5?</summary><ol class="ans"><li>On the PC, download Batocera for <b>Raspberry Pi 5</b> from batocera.org.</li><li>Put the Pi's SD card in a card reader. Writing erases it. Open <b>Raspberry Pi Imager</b>, choose Use custom, pick the Batocera file, and pick the card (check its size).</li><li>Put the card in the Pi 5. Connect the screen, a controller and the network, then power last. The first start takes a few minutes.</li><li>Set its network name to <b>LUKEPI</b> before copying anything.</li></ol><p class="more">Want more? Ask Arcade Lab.</p></details></li>
+    <li class="start"><details><summary>What are three fun things to run on my Pi 5 besides Batocera?</summary><ol class="ans"><li><b>Raspberry Pi OS:</b> a full desktop, with Python and Scratch built in.</li><li><b>Sonic Pi:</b> make music by writing code.</li><li><b>A home dashboard:</b> weather, music and a clock on a spare screen.</li></ol><p class="more">Want more? Ask Arcade Lab.</p></details></li>
   </ul>
 </section>
 
-<footer>Arcade Lab already knows our cabinet setup.</footer>
+<section class="card" id="cheats">
+  <div class="band" style="background:#E23D2E"><span class="ib"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="11" width="34" height="18" rx="3" fill="#FAF5E6" stroke="#17233F" stroke-width="2.2"/><rect x="7" y="15" width="8" height="5" rx="1" fill="#17233F"/><path d="M18 17.5h3M23 17.5h3M28 17.5h4M8 24h24" stroke="#17233F" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="win"><svg data-pose="trot" data-scale=".62" data-sw="2.8" data-flip="1"></svg></span></div>
+  <p class="tag">Tool</p>
+  <h2 class="name display">Cheats and settings</h2>
+  <p class="line">Change how Luke Dug XVII and Jr. Luke-Man XVII play.</p>
+  <p class="how"><b>How:</b> Plug a USB keyboard into the arcade. In the game, press <b>Tab</b> to open the menu. Press Tab again to close it.</p>
+  <p class="say">Tap a question</p>
+  <ul>
+    <li class="start"><details><summary>How do I skip straight to round 17 in Luke Dug XVII?</summary><ol class="ans"><li>On the keyboard, press 5 for a coin and 1 to start.</li><li>Tab, then Cheat. Turn on <b>Invincibility (silent)</b> and set <b>Select next level</b> to 17.</li><li>Press Tab until the menu closes, then clear the round you're on. Next up: round 17.</li></ol><p class="more">Want more? Ask Arcade Lab.</p></details></li><li class="start"><details><summary>What do all the DIP switches in Jr. Luke-Man XVII do?</summary><ol class="ans"><li>Tab, then <b>Dip Switches</b>.</li><li>Lives: 1, 2, 3 or 5. Bonus life: at 10,000, 15,000, 20,000 or 30,000. Difficulty: Normal or Hard.</li><li>Leave Cabinet on Upright and Coinage as it is.</li></ol><p class="more">Want more? Ask Arcade Lab.</p></details></li><li class="start"><details><summary>How do MAME cheats work? Could I write my own?</summary><ol class="ans"><li>A cheat changes one number in the game's memory, like the lives counter.</li><li>The cheats are kept in a cheat file. Each line says which number to change.</li><li>Yes, you can write your own. Ask Arcade Lab how to find your number in Luke Dug XVII.</li></ol><p class="more">Want more? Ask Arcade Lab.</p></details></li>
+  </ul>
+</section>
+
+<footer>Arcade Lab knows our arcade. Ask it anything.</footer>
 </main>
 <script>
 /* Willow the Vizsla: flat paper-map drawing. willow(pose, sw) returns {vb, svg}. Faces left. */
@@ -265,22 +297,6 @@ document.querySelectorAll('svg[data-pose]').forEach(el => {
   const w = willow(el.dataset.pose, +(el.dataset.sw || 2)), sc = +el.dataset.scale, [mx, my, vw, vh] = w.vb.split(' ').map(Number);
   el.setAttribute('viewBox', w.vb); el.setAttribute('width', vw*sc); el.setAttribute('height', vh*sc);
   el.innerHTML = el.dataset.flip ? `<g transform="translate(${2*mx+vw} 0) scale(-1 1)">${w.svg}</g>` : w.svg;
-});
-</script>
-<script>
-/* Copy buttons: write the start line from the click; on failure, select the line so it can be copied by hand. */
-document.querySelectorAll('.copy').forEach(btn => {
-  btn.addEventListener('click', async () => {
-    const t = btn.parentElement.querySelector('.t');
-    try {
-      await navigator.clipboard.writeText(t.textContent);
-      document.querySelectorAll('.copy.done').forEach(b => { b.classList.remove('done'); b.textContent = 'Copy'; });
-      btn.classList.add('done'); btn.textContent = 'Copied';
-    } catch (e) {
-      const r = document.createRange(); r.selectNodeContents(t);
-      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-    }
-  });
 });
 </script>
 </body>
