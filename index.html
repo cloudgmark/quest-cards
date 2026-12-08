@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your quest cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Lexend:wght@400;500;600;700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FAF5E6;--ink:#17233F;--green:#35B25D;--blue:#2F7DE1;--yellow:#FFC629;--red:#E23D2E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);font-family:Lexend,system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.5;overflow-x:hidden;
+  background-image:linear-gradient(rgba(23,35,63,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(23,35,63,.05) 1px,transparent 1px);background-size:32px 32px}
+.display{font-family:Bungee,Impact,sans-serif;font-weight:400}
+
+.band{position:relative;display:flex;align-items:center;gap:12px;border:3px solid var(--ink);overflow:hidden}
+.band.paper{background-image:repeating-linear-gradient(45deg,rgba(23,35,63,.22) 0 1.4px,transparent 1.4px 7px)!important}
+.band.stripes{background-image:repeating-linear-gradient(-45deg,#35B25D 0 14px,#17233F 14px 16px,#2F7DE1 16px 30px,#17233F 30px 32px,#FFC629 32px 46px,#17233F 46px 48px,#E23D2E 48px 62px,#17233F 62px 64px)!important}
+.band .ib{flex:none;display:grid;place-items:center}
+.band.stripes .ib{background:var(--paper);border:2.5px solid var(--ink);border-radius:10px}
+.band .win{position:absolute;background:var(--paper);border:2.5px solid var(--ink);border-radius:8px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.band .win::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(45deg,var(--ink) 0 1.4px,transparent 1.4px 6px);opacity:.35}
+.band .win svg{position:relative;z-index:1;margin-bottom:-2px;overflow:visible}
+.say{font-weight:600;display:flex;align-items:center;gap:8px}
+.say::before{content:"";flex:none;width:12px;height:12px;background:var(--yellow);border:2.5px solid var(--ink);border-radius:3px}
+.chip{font-family:'JetBrains Mono',Consolas,monospace;font-weight:700;background:var(--ink);color:var(--paper);border-radius:6px;white-space:nowrap}
+.items{list-style:none}
+.items li{display:flex;gap:10px;align-items:baseline}
+.items li i{flex:none;width:11px;height:11px;border-radius:50%;border:2.2px solid var(--ink);transform:translateY(1px)}
+.items b{font-weight:700}
+
+main{max-width:720px;margin:0 auto;padding:22px 16px 40px}
+header{text-align:center;padding:10px 0 18px}
+header h1{font-size:34px;line-height:1.1}
+header p{font-size:18px;margin-top:8px;font-weight:500;text-wrap:balance}
+.card{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:12px 14px 16px;margin-top:20px;scroll-margin-top:16px;box-shadow:0 5px 0 var(--ink)}
+.band{height:84px;border-radius:10px;padding-left:10px}
+.band .ib{width:60px;height:60px}
+.band .ico{width:52px;height:52px}
+.band.stripes .ico{width:44px;height:44px}
+.band .win{right:7px;top:7px;bottom:7px;width:112px}
+.tag{font-size:16px;font-weight:600;margin-top:12px}
+.name{font-size:26px;line-height:1.1;margin-top:2px}
+.line{font-size:18px;margin-top:6px;font-weight:500}
+.how{font-size:17px;line-height:1.75;margin-top:10px}
+.chip{font-size:17px;padding:2px 8px}
+.items{margin-top:8px}
+.items li{font-size:17px;line-height:1.45;margin-top:6px}
+.say{font-size:16px;margin-top:12px}
+ul{list-style:none}
+.start{display:flex;align-items:flex-start;gap:12px;margin-top:10px;padding:10px 10px 10px 12px;border:2px solid var(--ink);border-left:6px solid var(--yellow);border-radius:8px;background:var(--paper)}
+.start .t{flex:1;font-size:17px;line-height:1.45;font-weight:500;min-width:0;overflow-wrap:anywhere}
+.copy{flex:none;min-width:84px;min-height:44px;padding:0 12px;border:2.5px solid var(--ink);border-radius:8px;background:var(--yellow);color:var(--ink);font:600 16px Lexend,system-ui,sans-serif;cursor:pointer;box-shadow:0 3px 0 var(--ink);transition:transform .06s,box-shadow .06s}
+.copy:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+.copy:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.copy.done{background:var(--green);color:#fff}
+footer{text-align:center;font-size:16px;margin-top:28px;font-weight:500;text-wrap:balance}
+@media (min-width:700px){
+  main{padding-top:40px}
+  header h1{font-size:44px}
+  .band{height:100px}
+  .band .win{width:140px}
+  .name{font-size:30px}
+  .start .t{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){.copy{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1 class="display">Your quest cards</h1>
+  <p>Pick a card. Copy a line. Paste it into Arcade Lab.</p>
+</header>
+
+<section class="card" id="doctor">
+  <div class="band" style="background:#35B25D"><span class="ib"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M16 6 h8 v10 h10 v8 h-10 v10 h-8 v-10 h-10 v-8 h10 z" fill="#FAF5E6" stroke="#17233F" stroke-width="2.2" stroke-linejoin="round"/><g transform="rotate(-45 20 20)"><rect x="17.5" y="15" width="5" height="22" rx="2" fill="#17233F"/><path d="M12 3 h5 v6 h6 v-6 h5 v9 a3 3 0 0 1 -3 3 h-10 a3 3 0 0 1 -3 -3 z" fill="#17233F"/></g></svg></span><span class="win"><svg data-pose="sit" data-scale=".55" data-sw="2.6"></svg></span></div>
+  <p class="tag">Quest</p>
+  <h2 class="name display">Game Doctor</h2>
+  <p class="line">Fix arcade games that won’t start.</p>
+  <p class="say">Ask Arcade Lab or any AI</p>
+  <ul>
+    <li class="start"><span class="t">My game won’t start on the arcade. Where do I find the error log?</span><button class="copy" type="button">Copy</button></li>
+    <li class="start"><span class="t">My game shows a black screen on the arcade. What should I check first?</span><button class="copy" type="button">Copy</button></li>
+    <li class="start"><span class="t">How do I check if my ROM is the right version for our arcade?</span><button class="copy" type="button">Copy</button></li>
+  </ul>
+</section>
+
+<section class="card" id="dug">
+  <div class="band" style="background:#2F7DE1"><span class="ib"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 36 Q20 18 36 36 Z" fill="#FAF5E6" stroke="#17233F" stroke-width="2.2" stroke-linejoin="round"/><rect x="18" y="4" width="4.5" height="20" fill="#17233F"/><rect x="13" y="2" width="14.5" height="5" rx="2.5" fill="#17233F"/><path d="M13 21 H27.5 V28 Q20 36 13 28 Z" fill="#FAF5E6" stroke="#17233F" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span class="win"><svg data-pose="sniff" data-scale=".62" data-sw="2.8"></svg></span></div>
+  <p class="tag">Quest</p>
+  <h2 class="name display">Luke Dug XVII</h2>
+  <p class="line">See how your birthday Dig Dug was made, then try your own changes.</p>
+  <p class="say">Ask Arcade Lab or any AI</p>
+  <ul>
+    <li class="start"><span class="t">How was Luke Dug XVII made from the old Dig Dug?</span><button class="copy" type="button">Copy</button></li>
+    <li class="start"><span class="t">How do I recolor one sprite in a copy of Luke Dug XVII?</span><button class="copy" type="button">Copy</button></li>
+    <li class="start"><span class="t">How do I change the names in Luke Dug XVII’s high-score table?</span><button class="copy" type="button">Copy</button></li>
+  </ul>
+</section>
+
+<section class="card" id="maker">
+  <div class="band" style="background:#FFC629"><span class="ib"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="25" width="13" height="12" fill="#FAF5E6" stroke="#17233F" stroke-width="2.2"/><rect x="8" y="13" width="13" height="12" fill="#FAF5E6" stroke="#17233F" stroke-width="2.2"/><rect x="17" y="2" width="13" height="11" fill="#17233F"/><rect x="19" y="25" width="13" height="12" fill="#17233F"/></svg></span><span class="win"><svg data-pose="trot" data-scale=".62" data-sw="2.8" data-flip="1"></svg></span></div>
+  <p class="tag">Quest</p>
+  <h2 class="name display">Level Maker</h2>
+  <p class="line">Build your own Super Mario World level. Play it on the cabinet.</p>
+  <p class="say">Ask Arcade Lab or any AI</p>
+  <ul>
+    <li class="start"><span class="t">I want to make a Super Mario World level. What tools do I need?</span><button class="copy" type="button">Copy</button></li>
+    <li class="start"><span class="t">How do I add my finished Mario level to the arcade as a separate game?</span><button class="copy" type="button">Copy</button></li>
+    <li class="start"><span class="t">Give me three ideas for a short but tricky first level.</span><button class="copy" type="button">Copy</button></li>
+  </ul>
+</section>
+
+<section class="card" id="control">
+  <div class="band paper" style="background:#FAF5E6"><span class="ib"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="17.5" y="10" width="5" height="18" rx="2" fill="#17233F"/><circle cx="20" cy="9" r="6.5" fill="#FFC629" stroke="#17233F" stroke-width="2.2"/><rect x="4" y="25" width="32" height="11" rx="3" fill="#FAF5E6" stroke="#17233F" stroke-width="2.2"/><circle cx="10" cy="30.5" r="2.6" fill="#2F7DE1" stroke="#17233F" stroke-width="1.4"/><circle cx="30" cy="30.5" r="2.6" fill="#35B25D" stroke="#17233F" stroke-width="1.4"/></svg></span><span class="win"><svg data-pose="sit" data-scale=".55" data-sw="2.6"></svg></span></div>
+  <p class="tag">Quest</p>
+  <h2 class="name display">Control Lab</h2>
+  <p class="line">Set the buttons your way.</p>
+  <p class="say">Ask Arcade Lab or any AI</p>
+  <ul>
+    <li class="start"><span class="t">How do I change the buttons for just one game?</span><button class="copy" type="button">Copy</button></li>
+    <li class="start"><span class="t">How do I reset the buttons for one game?</span><button class="copy" type="button">Copy</button></li>
+    <li class="start"><span class="t">What does the hotkey button do on our arcade?</span><button class="copy" type="button">Copy</button></li>
+  </ul>
+</section>
+
+<section class="card" id="game">
+  <div class="band" style="background:#E23D2E"><span class="ib"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 31 H35 L32 37 H8 Z" fill="#17233F"/><rect x="7" y="25" width="26" height="7" rx="2" fill="#FAF5E6" stroke="#17233F" stroke-width="2.2"/><path d="M10 26 C10 12 30 12 30 26 Z" fill="#FAF5E6" stroke="#17233F" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 1 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 z" fill="#FFC629" stroke="#17233F" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="win"><svg data-pose="sniff" data-scale=".62" data-sw="2.8"></svg></span></div>
+  <p class="tag">Quest</p>
+  <h2 class="name display">Make your own game</h2>
+  <p class="line">Make a small game of your own.</p>
+  <p class="say">Ask Arcade Lab or any AI</p>
+  <ul>
+    <li class="start"><span class="t">What’s the easiest way to make a small 2D game on my Pi 5?</span><button class="copy" type="button">Copy</button></li>
+    <li class="start"><span class="t">How do I get one character moving in a simple digging game?</span><button class="copy" type="button">Copy</button></li>
+    <li class="start"><span class="t">Help me plan a tiny game where Willow digs for bones. What’s the first step?</span><button class="copy" type="button">Copy</button></li>
+  </ul>
+</section>
+
+<section class="card" id="arcade">
+  <div class="band" style="background:#17233F"><span class="ib"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 10 a2 2 0 0 1 2 -2 h10 l3 4 h17 a2 2 0 0 1 2 2 v16 a2 2 0 0 1 -2 2 h-30 a2 2 0 0 1 -2 -2 z" fill="#FAF5E6" stroke="#FAF5E6" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 15 h34" stroke="#17233F" stroke-width="2"/><path d="M20 32 v5 M11 37 h18" stroke="#FFC629" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="23" r="3.2" fill="#FFC629" stroke="#17233F" stroke-width="1.6"/></svg></span><span class="win"><svg data-pose="trot" data-scale=".62" data-sw="2.8" data-flip="1"></svg></span></div>
+  <p class="tag">Tool</p>
+  <h2 class="name display">Into the arcade</h2>
+  <p class="line">Open the arcade’s files from the PC.</p>
+  <p class="how"><b>How:</b> in File Explorer, type <code class="chip">\\batocera\share</code> in the address bar. The login is already saved on the PC.</p>
+  <p class="say">Ask Arcade Lab or any AI</p>
+  <ul>
+    <li class="start"><span class="t">I opened \\batocera\share. Where do game files go?</span><button class="copy" type="button">Copy</button></li>
+    <li class="start"><span class="t">I copied a game over. How do I make it show up in the list?</span><button class="copy" type="button">Copy</button></li>
+    <li class="start"><span class="t">How do I connect to our arcade with SSH from the PC?</span><button class="copy" type="button">Copy</button></li>
+  </ul>
+</section>
+
+<section class="card" id="save">
+  <div class="band stripes" style="background:#FAF5E6"><span class="ib"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 37 Q20 29 37 37 Z" fill="#FAF5E6" stroke="#17233F" stroke-width="2.2" stroke-linejoin="round"/><rect x="9" y="3" width="3.6" height="31" rx="1.6" fill="#17233F"/><path d="M12.6 4.5 H34 V21 H12.6 Z" fill="#FAF5E6" stroke="#17233F" stroke-width="2.2" stroke-linejoin="round"/><path d="M12.6 4.5 h5.35 v5.5 h-5.35 z M23.3 4.5 h5.35 v5.5 h-5.35 z M17.95 10 h5.35 v5.5 h-5.35 z M28.65 10 h5.35 v5.5 h-5.35 z M12.6 15.5 h5.35 v5.5 h-5.35 z M23.3 15.5 h5.35 v5.5 h-5.35 z" fill="#17233F"/></svg></span><span class="win"><svg data-pose="sit" data-scale=".55" data-sw="2.6"></svg></span></div>
+  <p class="tag">Tool</p>
+  <h2 class="name display">Save point</h2>
+  <p class="line">Back up before you change things.</p>
+  <ul class="items"><li><i style="background:#35B25D"></i><span><b>Project backup:</b> commit your files with Git before a big change.</span></li><li><i style="background:#2F7DE1"></i><span><b>Test branch:</b> a Git branch for changes you might not keep.</span></li><li><i style="background:#FFC629"></i><span><b>Full backup:</b> an image of the arcade’s SD card. Slow, but it brings everything back.</span></li><li><i style="background:#E23D2E"></i><span><b>Test bench:</b> try changes on your Pi 5 first. The arcade stays safe.</span></li></ul>
+  <p class="say">Ask Arcade Lab or any AI</p>
+  <ul>
+    <li class="start"><span class="t">I’m about to change a file on the arcade. How do I back it up first?</span><button class="copy" type="button">Copy</button></li>
+    <li class="start"><span class="t">How do I go back to an old Git commit without losing my current files?</span><button class="copy" type="button">Copy</button></li>
+    <li class="start"><span class="t">What’s the safest way to make a backup image of the arcade’s SD card?</span><button class="copy" type="button">Copy</button></li>
+  </ul>
+</section>
+
+<section class="card" id="pi">
+  <div class="band" style="background:#C8662F"><span class="ib"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="8" width="34" height="24" rx="3" fill="#35B25D" stroke="#17233F" stroke-width="2.2"/><path d="M8 11.5 h20" stroke="#FFC629" stroke-width="3" stroke-dasharray="2 1.4"/><rect x="11" y="16" width="10" height="10" rx="1" fill="#17233F"/><rect x="13.3" y="18.3" width="5.4" height="5.4" fill="#35B25D"/><rect x="31" y="13" width="8" height="6" rx="1" fill="#FAF5E6" stroke="#17233F" stroke-width="1.8"/><rect x="31" y="22" width="8" height="6" rx="1" fill="#FAF5E6" stroke="#17233F" stroke-width="1.8"/><circle cx="6.5" cy="28.5" r="1.4" fill="#FAF5E6"/><circle cx="26" cy="28.5" r="1.4" fill="#FAF5E6"/></svg></span><span class="win"><svg data-pose="trot" data-scale=".62" data-sw="2.8" data-flip="1"></svg></span></div>
+  <p class="tag">Tool</p>
+  <h2 class="name display">Set up your Pi 5</h2>
+  <p class="line">Get your new Pi 5 running. Pick a way to start.</p>
+  <ul class="items"><li><i style="background:#35B25D"></i><span><b>Copy the cabinet:</b> put its games and settings on your Pi 5.</span></li><li><i style="background:#2F7DE1"></i><span><b>Start fresh:</b> install a clean Batocera.</span></li><li><i style="background:#FFC629"></i><span><b>Try something else:</b> see what else your Pi 5 can run.</span></li></ul>
+  <p class="say">Ask Arcade Lab or any AI</p>
+  <ul>
+    <li class="start"><span class="t">How do I safely copy our Batocera arcade setup onto my Pi 5?</span><button class="copy" type="button">Copy</button></li>
+    <li class="start"><span class="t">How do I install Batocera from scratch on my new Pi 5?</span><button class="copy" type="button">Copy</button></li>
+    <li class="start"><span class="t">What are three fun things to run on my Pi 5 besides Batocera?</span><button class="copy" type="button">Copy</button></li>
+  </ul>
+</section>
+
+<footer>Arcade Lab already knows our cabinet setup.</footer>
+</main>
+<script>
+/* Willow the Vizsla: flat paper-map drawing. willow(pose, sw) returns {vb, svg}. Faces left. */
+function willow(pose, sw){
+  sw = sw || 3;
+  const K = {rust:'#C8662F', dark:'#9C4A21', ink:'#17233F', nose:'#7A3A22', eye:'#FFC629', collar:'#35B25D', paper:'#FAF5E6'};
+  const LW = 6.2; // leg thickness
+  const BODY = 'M30 44 C30 34 38 28 50 28 L84 30 C94 30 101 33 103 40 C104 48 99 53 92 52 C82 49 71 50 61 55 C50 61 31 60 30 44 Z';
+  const P = {
+    trot:{vb:'-12 0 140 96', ground:92, body:BODY,
+      neck:'M22 26 L34 8 C44 12 50 20 56 30 L36 50 C30 44 26 34 22 26 Z', head:[23,15,-2],
+      tail:'M100 33 Q111 29 122 26 Q114 36 100 42 Z',
+      near:[[[40,50],[36,68],[28,86]],[[91,46],[97,62],[107,72],[112,86]]],
+      far:[[[47,52],[52,70],[57,87]],[[86,48],[84,64],[90,74],[81,87]]],
+      collar:[[31,24],[44,19]]},
+    trot2:{vb:'-12 0 140 96', ground:92, body:BODY,
+      neck:'M22 26 L34 8 C44 12 50 20 56 30 L36 50 C30 44 26 34 22 26 Z', head:[23,15,-2],
+      tail:'M100 33 Q111 31 122 30 Q114 38 100 42 Z',
+      near:[[[40,50],[43,68],[50,87]],[[91,46],[91,64],[97,74],[91,87]]],
+      far:[[[47,52],[42,70],[34,86]],[[86,48],[93,62],[103,72],[107,86]]],
+      collar:[[31,24],[44,19]]},
+    sniff:{vb:'-12 0 140 96', ground:92, body:BODY,
+      neck:'M24 62 C32 46 42 32 56 28 L38 50 C34 56 34 64 36 72 Z', head:[22,70,-42],
+      tail:'M100 33 Q110 24 120 16 Q115 30 100 42 Z',
+      near:[[[40,50],[38,70],[35,87]],[[91,46],[97,62],[96,74],[100,87]]],
+      far:[[[47,52],[49,70],[50,87]],[[86,48],[88,64],[86,74],[88,87]]],
+      collar:[[30,48],[42,54]]},
+    sit:{vb:'-4 0 104 110', ground:106,
+      body:'M34 46 C40 34 54 38 62 52 C70 64 82 80 82 94 C82 102 76 104 68 104 L46 104 C38 98 32 74 34 46 Z',
+      haunch:'M56 70 C70 66 86 78 84 94 C83 104 72 106 62 104 C52 100 48 80 56 70 Z',
+      neck:'M23 30 L35 10 C45 18 53 32 61 52 L36 58 C30 48 26 40 23 30 Z', head:[29,18,5],
+      tail:'M80 100 Q89 101 97 99 Q91 106 78 106 Z',
+      near:[[[40,64],[40,102]]],
+      far:[[[47,64],[47,102]]],
+      hind:[[60,102],[74,103]],
+      collar:[[29,30],[43,25]]}
+  };
+  const p = P[pose];
+  const leg = (pts, col, w) => `<polyline points="${pts.map(q=>q.join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const paw = (pts, col, out) => { const e = pts[pts.length-1]; return `<ellipse cx="${e[0]-2}" cy="${e[1]+1.5}" rx="${3.8+(out?sw:0)}" ry="${2.4+(out?sw:0)}" fill="${col}"/>`; };
+  const [hx, hy, hr] = p.head;
+  const headT = `translate(${hx} ${hy}) rotate(${hr}) scale(1.22)`;
+  const HEAD = 'M11 -2 C10 -8 5 -10 -1 -9.5 C-5 -9 -8 -7.5 -10 -5.5 L-21 -3.4 C-24.5 -2.6 -25.5 2 -22.5 3.6 L-10 6.4 C-4 7.6 4 8.4 10 6 Z';
+  const EAR = 'M1 -8.5 C8 -10 12.5 -5 11.5 3 C10.5 10.5 7.5 15.5 3 14.6 C-0.5 13 -1.5 4 -0.5 -3 Z';
+  let s = '';
+  // ground shadow (hatch look via ink at low opacity)
+  s += `<ellipse cx="${pose==='sit'?58:66}" cy="${p.ground}" rx="${pose==='sit'?34:44}" ry="3.2" fill="${K.ink}" opacity=".18"/>`;
+  // far legs
+  for (const l of p.far) { s += leg(l, K.ink, LW+2*sw) + paw(l, K.ink, 1); }
+  for (const l of p.far) { s += leg(l, K.dark, LW) + paw(l, K.dark, 0); }
+  // tail
+  s += `<path d="${p.tail}" fill="${K.rust}" stroke="${K.ink}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+  // outline pass for the one silhouette
+  const sil = (fill, stroke, w) => {
+    let o = `<path d="${p.body}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"/>`;
+    o += `<path d="${p.neck}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"/>`;
+    o += `<path d="${HEAD}" transform="${headT}" fill="${fill}" stroke="${stroke}" stroke-width="${w/1.22}" stroke-linejoin="round"/>`;
+    for (const l of p.near) o += leg(l, stroke, LW + w) + paw(l, stroke, w ? 1 : 0);
+    if (p.hind) o += leg(p.hind, stroke, LW + 1 + w);
+    return o;
+  };
+  s += sil(K.ink, K.ink, 2*sw);
+  s += sil(K.rust, K.rust, 0);
+  if (p.haunch) s += `<path d="${p.haunch}" fill="${K.rust}" stroke="${K.ink}" stroke-width="${sw*.8}" stroke-linejoin="round"/>`;
+  if (p.hind) s += leg(p.hind, K.rust, LW+1);
+  // collar
+  s += `<line x1="${p.collar[0][0]}" y1="${p.collar[0][1]}" x2="${p.collar[1][0]}" y2="${p.collar[1][1]}" stroke="${K.ink}" stroke-width="${4+2*sw*.8}" stroke-linecap="round"/>`;
+  s += `<line x1="${p.collar[0][0]}" y1="${p.collar[0][1]}" x2="${p.collar[1][0]}" y2="${p.collar[1][1]}" stroke="${K.collar}" stroke-width="4" stroke-linecap="round"/>`;
+  // head details
+  s += `<g transform="${headT}">`;
+  s += `<path d="M-21 3.2 L-12 4.6" stroke="${K.ink}" stroke-width="${Math.max(1, sw*.45)}" stroke-linecap="round"/>`;
+  s += `<circle cx="-8.6" cy="-3.4" r="2.5" fill="${K.eye}" stroke="${K.ink}" stroke-width="${Math.max(.8, sw*.4)}"/><circle cx="-9.2" cy="-3.4" r="1.15" fill="${K.ink}"/>`;
+  s += `<ellipse cx="-23" cy="0" rx="2.6" ry="2.3" fill="${K.nose}" stroke="${K.ink}" stroke-width="${Math.max(.8, sw*.4)}"/>`;
+  s += `<path d="${EAR}" fill="${K.dark}" stroke="${K.ink}" stroke-width="${sw/1.22}" stroke-linejoin="round"/>`;
+  s += `</g>`;
+  return {vb:p.vb, svg:s};
+}
+
+document.querySelectorAll('svg[data-pose]').forEach(el => {
+  const w = willow(el.dataset.pose, +(el.dataset.sw || 2)), sc = +el.dataset.scale, [mx, my, vw, vh] = w.vb.split(' ').map(Number);
+  el.setAttribute('viewBox', w.vb); el.setAttribute('width', vw*sc); el.setAttribute('height', vh*sc);
+  el.innerHTML = el.dataset.flip ? `<g transform="translate(${2*mx+vw} 0) scale(-1 1)">${w.svg}</g>` : w.svg;
+});
+</script>
+<script>
+/* Copy buttons: write the start line from the click; on failure, select the line so it can be copied by hand. */
+document.querySelectorAll('.copy').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const t = btn.parentElement.querySelector('.t');
+    try {
+      await navigator.clipboard.writeText(t.textContent);
+      document.querySelectorAll('.copy.done').forEach(b => { b.classList.remove('done'); b.textContent = 'Copy'; });
+      btn.classList.add('done'); btn.textContent = 'Copied';
+    } catch (e) {
+      const r = document.createRange(); r.selectNodeContents(t);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    }
+  });
+});
+</script>
+</body>
+</html>
